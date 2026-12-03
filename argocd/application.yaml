@@ -10,7 +10,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/Ivan16097777/lab7_variant14.git
+    repoURL: https://github.com/Ivan160927777/lab7_variant14.git
     targetRevision: main
     path: infra
   destination:
