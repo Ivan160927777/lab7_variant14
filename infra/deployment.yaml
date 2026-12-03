@@ -27,7 +27,7 @@ spec:
           imagePullPolicy: Always
           ports:
             - name: http
-              containerPort: 8094
+              containerPort: 8095
               protocol: TCP
           env:
             - name: PORT
