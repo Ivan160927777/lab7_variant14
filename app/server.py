@@ -25,7 +25,7 @@ class Handler(BaseHTTPRequestHandler):
                 "status": "ok",
                 "message": MESSAGE,
                 "readings": [
-                    {"sensor": "temperature", "value": 22.5, "unit": "C"},
+                    {"sensor": "temperature", "value": 100, "unit": "тугрик"},
                     {"sensor": "humidity", "value": 45, "unit": "%"},
                     {"sensor": "power", "value": 0.82, "unit": "kW"}
                 ]
