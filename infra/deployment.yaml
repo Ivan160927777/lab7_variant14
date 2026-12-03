@@ -23,7 +23,7 @@ spec:
     spec:
       containers:
         - name: readings
-          image: ghcr.io/ivan160927777/readings:d47b55d2a7dd282c6f280a039eeb5a559d76e260
+          image: ghcr.io/ivan160927777/readings:427e05563a3767058e20a18508ac763ffcf419d1
           imagePullPolicy: Always
           ports:
             - name: http
