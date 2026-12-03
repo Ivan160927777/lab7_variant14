@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: readings
+  namespace: gitops14
+  labels:
+    app: readings
+    org.bstu.course: RSIOT
+    org.bstu.variant: "14"
+    org.bstu.slug: 230227-v14
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: readings
+  template:
+    metadata:
+      labels:
+        app: readings
+        org.bstu.course: RSIOT
+        org.bstu.variant: "14"
+        org.bstu.slug: 230227-v14
+    spec:
+      containers:
+        - name: readings
+          image: ghcr.io/Ivan16097777/readings:bootstrap
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8094
+              protocol: TCP
+          env:
+            - name: PORT
+              value: "8094"
+            - name: APP_MESSAGE
+              value: "readings service is running"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
